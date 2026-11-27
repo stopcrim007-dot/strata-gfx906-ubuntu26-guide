@@ -351,3 +351,18 @@ Measured on dual AMD Radeon Pro VII (`gfx906`) + 64 GB System RAM with `Qwen3.8-
 | **Prompt Processing (`Input`)** | **116 – 399 t/s** | High KV-cache reuse (~98% at 61K tokens) |
 | **VRAM Expert Hit Rate** | **88.0% – 94.5%** | +47% – +56% PCIe offload efficiency |
 | **GPU Temperature** | **67 °C** | Under sustained multi-turn agent load |
+
+---
+
+## Real-World Benchmarks (at ~63K Context)
+
+Measured on dual AMD Radeon Pro VII (`gfx906`, 32 GB HBM2 total) + 64 GB System RAM with `Qwen3.8-Flash-Next IQ3_XXS` + `DFlash2` (`--spec 6`):
+
+| Metric | Measured Range | Notes |
+| :--- | :--- | :--- |
+| **Generation Speed (`Output`)** | **27.1 – 54.6 t/s** | Average ~35–44 t/s at 48K–63K context |
+| **Prompt Processing (`Input`)** | **116 – 399 t/s** | High KV-cache reuse (~98% at 61K tokens) |
+| **VRAM Expert Hit Rate** | **88.0% – 94.5%** | +47% – +56% PCIe offload efficiency |
+| **GPU Temperature** | **67 °C** | Under sustained multi-turn agent load |
+
+![Strata Manager Monitoring at 63K Context](assets/benchmark-63k.png)
