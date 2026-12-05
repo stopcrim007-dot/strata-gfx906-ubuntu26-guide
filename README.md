@@ -1,6 +1,6 @@
 **English** | [Русский](README.ru.md)
 
-# Deploying a Local AI Workstation on Dual AMD Radeon Pro VII (`gfx906`) + Ubuntu 26.04
+# Deploying a Local AI Workstation on Dual AMD Radeon Instinct MI50 16 GB (`gfx906`, flashed BIOS) + Ubuntu 26.04
 
 A complete, production-tested runbook for running **Strata** (`Qwen3.8-Flash-Next IQ3_XXS` + `DFlash2` + `strata-vision` CPU AVX2), **Strata Manager**, and **Hermes Agent / Hermes Desktop** on legacy AMD Vega 20 (`gfx906`) GPUs under Ubuntu 26.04.
 
@@ -11,7 +11,7 @@ A complete, production-tested runbook for running **Strata** (`Qwen3.8-Flash-Nex
 ## Architecture & Hardware
 
 * **Host OS:** Ubuntu 26.04 LTS
-* **Hardware:** 64 GB System RAM, 2× AMD Radeon Pro VII (`gfx906` / Vega 20, 16 GB HBM2 each — 32 GB VRAM total)
+* **Hardware:** 2× AMD Radeon Instinct MI50 16 GB (`gfx906` / Vega 20, flashed BIOS, 190 W power limit — 32 GB HBM2 total), Intel Core i7-13700HX (engineering sample) CPU, 64 GB DDR4-2400, MSI PRO B760-P DDR4 II motherboard
 * **Compute Stack:** ROCm 6.0.2 isolated inside an Ubuntu 22.04 Distrobox container
 * **Inference Stack:** Strata (compiled from source for `gfx906` with `hipBLASLt` tuning) + Strata Manager + Hermes Agent & Hermes Desktop
 
@@ -24,7 +24,7 @@ Official ROCm 6.0.2 requires Ubuntu 22.04, and prebuilt Strata releases (AppImag
 
 * **Disk Space:** At least **85 GB** free space (`~71 GB` for model shards, `~1.5 GB` for `mmproj` and `DFlash2`, `~10 GB` for the Ubuntu 22.04 + ROCm container).
 * **CPU:** x86_64 with AVX2 support (for `strata-vision`).
-* **GPU:** Dual AMD Radeon Pro VII / Radeon VII / Instinct MI50/MI60 (`gfx906`).
+* **GPU:** Dual AMD Radeon Instinct MI50 16 GB (`gfx906`); any Vega 20 card works: Radeon Pro VII, Radeon VII, Instinct MI50/MI60.
 
 ---
 
@@ -320,7 +320,7 @@ done
 1. **Desktop Shortcuts:** Right-click `Strata-Manager.desktop` and `Hermes-Desktop.desktop` on your Desktop → **Allow Launching**.
 2. **Daily Startup Order:**
    1. Ensure port `8080` is free (`ss -ltnp | grep 8080` returns nothing).
-   2. Open **Strata Manager** → click **Start** on the `qwen3.8-flash-next-iq3_xxs` card (you should see both Radeon Pro VII GPUs allocate `~15.3 GB` and `~15.9 GB`).
+   2. Open **Strata Manager** → click **Start** on the `qwen3.8-flash-next-iq3_xxs` card (you should see both MI50 GPUs allocate `~15.3 GB` and `~15.9 GB`).
    3. Launch **Hermes Desktop** (or use the built-in chat tab in Strata Manager).
 3. **Verification Commands:**
 
@@ -343,7 +343,7 @@ distrobox enter rocm6-ubuntu22 -- rocminfo | grep gfx906 # Confirm both GPUs are
 
 ## Real-World Benchmarks (at ~63K Context)
 
-Measured on dual AMD Radeon Pro VII (`gfx906`) + 64 GB System RAM with `Qwen3.8-Flash-Next IQ3_XXS` + `DFlash2` (`--spec 6`):
+Measured on dual AMD Radeon Instinct MI50 (`gfx906`) + 64 GB DDR4-2400 with `Qwen3.8-Flash-Next IQ3_XXS` + `DFlash2` (`--spec 6`):
 
 | Metric | Measured Range | Notes |
 | :--- | :--- | :--- |
@@ -356,7 +356,7 @@ Measured on dual AMD Radeon Pro VII (`gfx906`) + 64 GB System RAM with `Qwen3.8-
 
 ## Real-World Benchmarks (at ~63K Context)
 
-Measured on dual AMD Radeon Pro VII (`gfx906`, 32 GB HBM2 total) + 64 GB System RAM with `Qwen3.8-Flash-Next IQ3_XXS` + `DFlash2` (`--spec 6`):
+Measured on dual AMD Radeon Instinct MI50 (`gfx906`, 32 GB HBM2 total) + 64 GB DDR4-2400 with `Qwen3.8-Flash-Next IQ3_XXS` + `DFlash2` (`--spec 6`):
 
 | Metric | Measured Range | Notes |
 | :--- | :--- | :--- |

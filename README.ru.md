@@ -1,8 +1,8 @@
 [English](README.md) | **Русский**
 
-# Развёртывание локальной ИИ-станции на 2× AMD Radeon Pro VII (`gfx906`) + Ubuntu 26.04
+# Развёртывание локальной ИИ-станции на 2× AMD Radeon Instinct MI50 16 ГБ (`gfx906`, перешитый BIOS) + Ubuntu 26.04
 
-Практическое руководство по запуску стека **Strata** (`Qwen3.8-Flash-Next IQ3_XXS` + `DFlash2` + `strata-vision` CPU AVX2), **Strata Manager**, а также **Hermes Agent** и **Hermes Desktop** на связке из двух видеокарт AMD Radeon Pro VII (`gfx906` / Vega 20) под управлением Ubuntu 26.04.
+Практическое руководство по запуску стека **Strata** (`Qwen3.8-Flash-Next IQ3_XXS` + `DFlash2` + `strata-vision` CPU AVX2), **Strata Manager**, а также **Hermes Agent** и **Hermes Desktop** на связке из двух AMD Radeon Instinct MI50 16 ГБ (`gfx906` / Vega 20, перешитый BIOS, лимит 190 Вт) под управлением Ubuntu 26.04.
 
 > **Проверено на реальном железе:** 26 ноября 2026 г.
 
@@ -11,7 +11,7 @@
 ## Архитектура и железо
 
 * **Хост-ОС:** Ubuntu 26.04 LTS
-* **Железо:** 64 ГБ ОЗУ, 2× AMD Radeon Pro VII (`gfx906` / Vega 20, по 16 ГБ HBM2 каждая — 32 ГБ VRAM суммарно)
+* **Железо:** 2× AMD Radeon Instinct MI50 16 ГБ (`gfx906` / Vega 20, перешитый BIOS, лимит 190 Вт — 32 ГБ HBM2 суммарно), CPU Intel Core i7-13700HX (инженерный образец), 64 ГБ DDR4-2400, материнская плата MSI PRO B760-P DDR4 II
 * **Вычислительный стек:** ROCm 6.0.2, изолированный внутри контейнера Distrobox с Ubuntu 22.04
 * **Стек инференса:** Strata (сборка из исходников под `gfx906` + тюнинг `hipBLASLt`) + Strata Manager + Hermes Agent & Hermes Desktop
 
@@ -24,7 +24,7 @@ ROCm 6.0.2 официально требует Ubuntu 22.04, а готовые �
 
 * **Место на диске:** минимум **85 ГБ** свободного места (`~71 ГБ` под шарды основной модели, `~1.5 ГБ` под `mmproj` и `DFlash2`, `~10 ГБ` под контейнер Ubuntu 22.04 + ROCm).
 * **Процессор:** x86_64 с поддержкой инструкций AVX2 (для работы `strata-vision` без расхода видеопамяти).
-* **Видеокарты:** 2× AMD Radeon Pro VII / Radeon VII / Instinct MI50/MI60 (`gfx906`).
+* **Видеокарты:** 2× AMD Radeon Instinct MI50 16 ГБ (`gfx906`); подойдёт любая карта Vega 20 (`gfx906`): Radeon Pro VII, Radeon VII, Instinct MI50/MI60.
 
 ---
 
@@ -322,7 +322,7 @@ done
 1. **Ярлыки на рабочем столе:** правый клик по `Strata-Manager.desktop` и `Hermes-Desktop.desktop` → **«Разрешить запуск» (Allow Launching)**.
 2. **Ежедневный порядок запуска:**
    1. Убедитесь, что порт `8080` свободен (`ss -ltnp | grep 8080` ничего не выводит).
-   2. Откройте **Strata Manager** → нажмите **«Запустить»** в карточке `qwen3.8-flash-next-iq3_xxs` (панель поднимет обе Radeon Pro VII с загрузкой `≈15.3` и `≈15.9 ГБ`).
+   2. Откройте **Strata Manager** → нажмите **«Запустить»** в карточке `qwen3.8-flash-next-iq3_xxs` (панель поднимет обе MI50 с загрузкой `≈15.3` и `≈15.9 ГБ`).
    3. Запустите **Hermes Desktop** (или используйте встроенный чат во вкладке «Беседа» в Manager).
 3. **Команды проверки после запуска:**
 
@@ -345,7 +345,7 @@ distrobox enter rocm6-ubuntu22 -- rocminfo | grep gfx906 # Обе видеока
 
 ## Реальные замеры скорости (на контексте ~63K токенов)
 
-Замеры выполнены на связке 2× AMD Radeon Pro VII (`gfx906`, 32 ГБ HBM2 суммарно) + 64 ГБ ОЗУ с моделью `Qwen3.8-Flash-Next IQ3_XXS` + `DFlash2` (`--spec 6`):
+Замеры выполнены на связке 2× AMD Radeon Instinct MI50 (`gfx906`, 32 ГБ HBM2 суммарно) + 64 ГБ DDR4-2400 с моделью `Qwen3.8-Flash-Next IQ3_XXS` + `DFlash2` (`--spec 6`):
 
 | Метрика | Измеренный диапазон | Примечание |
 | :--- | :--- | :--- |
