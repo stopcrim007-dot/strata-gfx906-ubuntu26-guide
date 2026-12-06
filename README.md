@@ -1,5 +1,8 @@
 **English** | [Русский](README.ru.md)
 
+> [!IMPORTANT]
+> **This guide has a successor:** [strata-qwen4-gfx906-ubuntu26-guide](https://github.com/stopcrim007-dot/strata-qwen4-gfx906-ubuntu26-guide) runs **Qwen4-35B-A3B (UD-Q4_K_XL)** on the same 2× MI50 rig — 100% expert residency in 32 GB HBM2, native MTP, GPU vision, 131K context, 63–85 tok/s decode. The host-side setup (Ubuntu 26.04, Distrobox, ROCm 6.0.2) is identical.
+
 # Deploying a Local AI Workstation on Dual AMD Radeon Instinct MI50 16 GB (`gfx906`, flashed BIOS) + Ubuntu 26.04
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -9,6 +12,7 @@
 
 A complete, production-tested runbook for running **Strata** (`Qwen3.8-Flash-Next IQ3_XXS` + `DFlash2` + `strata-vision` CPU AVX2), **Strata Manager**, and **Hermes Agent / Hermes Desktop** on legacy AMD Vega 20 (`gfx906`) GPUs under Ubuntu 26.04.
 
+> [!NOTE]
 > **Verified on live hardware:** November 26, 2026.
 
 ---

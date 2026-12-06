@@ -1,5 +1,8 @@
 [English](README.md) | **Русский**
 
+> [!IMPORTANT]
+> **У этого гайда появился преемник:** [strata-qwen4-gfx906-ubuntu26-guide](https://github.com/stopcrim007-dot/strata-qwen4-gfx906-ubuntu26-guide) запускает **Qwen4-35B-A3B (UD-Q4_K_XL)** на том же стенде 2× MI50 — 100% экспертов резидентно в 32 ГБ HBM2, нативный MTP, GPU-зрение, контекст 131K, 63–85 tok/s. Хост-часть (Ubuntu 26.04, Distrobox, ROCm 6.0.2) не изменилась.
+
 # Развёртывание локальной ИИ-станции на 2× AMD Radeon Instinct MI50 16 ГБ (`gfx906`, перешитый BIOS) + Ubuntu 26.04
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -9,6 +12,7 @@
 
 Практическое руководство по запуску стека **Strata** (`Qwen3.8-Flash-Next IQ3_XXS` + `DFlash2` + `strata-vision` CPU AVX2), **Strata Manager**, а также **Hermes Agent** и **Hermes Desktop** на связке из двух AMD Radeon Instinct MI50 16 ГБ (`gfx906` / Vega 20, перешитый BIOS, лимит 190 Вт) под управлением Ubuntu 26.04.
 
+> [!NOTE]
 > **Проверено на реальном железе:** 26 ноября 2026 г.
 
 ---
