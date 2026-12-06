@@ -2,6 +2,11 @@
 
 # Deploying a Local AI Workstation on Dual AMD Radeon Instinct MI50 16 GB (`gfx906`, flashed BIOS) + Ubuntu 26.04
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![ROCm 6.0.2](https://img.shields.io/badge/ROCm-6.0.2-990000.svg)
+![GPU 2x MI50 gfx906](https://img.shields.io/badge/GPU-2x_MI50_gfx906-760902.svg)
+![Ubuntu 26.04](https://img.shields.io/badge/Ubuntu-26.04-E95420.svg?logo=ubuntu&logoColor=white)
+
 A complete, production-tested runbook for running **Strata** (`Qwen3.8-Flash-Next IQ3_XXS` + `DFlash2` + `strata-vision` CPU AVX2), **Strata Manager**, and **Hermes Agent / Hermes Desktop** on legacy AMD Vega 20 (`gfx906`) GPUs under Ubuntu 26.04.
 
 > **Verified on live hardware:** November 26, 2026.
@@ -338,19 +343,6 @@ distrobox enter rocm6-ubuntu22 -- rocminfo | grep gfx906 # Confirm both GPUs are
 * **Unfixed `DFlash2` Hash:** Strata repackages its fine-tuned `DFlash2` drafter across releases (see `terminal/data/dflash2-tuned/NOTICE.md`), so its SHA-256 hash varies by version.
 * **Port 8080 Conflict:** If Strata Manager reports port `8080` is busy, check for lingering `strata.bin` or `server.py` processes with `ss -ltnp | grep 8080` and terminate them before starting.
 * **Manual `iq_pack.py` Execution:** `tools/iq_pack.py` requires `numpy`, which is not installed by default in `terminal/.venv`. Install it via `$HOME/ai/Strata/terminal/.venv/bin/pip install numpy` only if building packs manually.
-
----
-
-## Real-World Benchmarks (at ~63K Context)
-
-Measured on dual AMD Radeon Instinct MI50 (`gfx906`) + 64 GB DDR4-2400 with `Qwen3.8-Flash-Next IQ3_XXS` + `DFlash2` (`--spec 6`):
-
-| Metric | Measured Range | Notes |
-| :--- | :--- | :--- |
-| **Generation Speed (`Output`)** | **27.1 – 54.6 t/s** | Average ~35–44 t/s at 48K–63K context |
-| **Prompt Processing (`Input`)** | **116 – 399 t/s** | High KV-cache reuse (~98% at 61K tokens) |
-| **VRAM Expert Hit Rate** | **88.0% – 94.5%** | +47% – +56% PCIe offload efficiency |
-| **GPU Temperature** | **67 °C** | Under sustained multi-turn agent load |
 
 ---
 

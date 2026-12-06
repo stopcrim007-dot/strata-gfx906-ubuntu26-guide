@@ -2,6 +2,11 @@
 
 # Развёртывание локальной ИИ-станции на 2× AMD Radeon Instinct MI50 16 ГБ (`gfx906`, перешитый BIOS) + Ubuntu 26.04
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![ROCm 6.0.2](https://img.shields.io/badge/ROCm-6.0.2-990000.svg)
+![GPU 2x MI50 gfx906](https://img.shields.io/badge/GPU-2x_MI50_gfx906-760902.svg)
+![Ubuntu 26.04](https://img.shields.io/badge/Ubuntu-26.04-E95420.svg?logo=ubuntu&logoColor=white)
+
 Практическое руководство по запуску стека **Strata** (`Qwen3.8-Flash-Next IQ3_XXS` + `DFlash2` + `strata-vision` CPU AVX2), **Strata Manager**, а также **Hermes Agent** и **Hermes Desktop** на связке из двух AMD Radeon Instinct MI50 16 ГБ (`gfx906` / Vega 20, перешитый BIOS, лимит 190 Вт) под управлением Ubuntu 26.04.
 
 > **Проверено на реальном железе:** 26 ноября 2026 г.
@@ -184,7 +189,7 @@ curl -L --fail -C - -o "$HOME/ai/Strata-data/models/IQ3_XXS/mmproj-F16.gguf" \
 ```
 
 #### 4.3 DFlash2, `draft_vocab` и `expert-profile`
-* **Ручная загрузка не требуется:** `~/ai/Strata-data/dflash2/qwen3.8-flash-next-dflash2.q4_0.pack` (~500 МБ) терминал/Manager скачивает автоматически при первом запуске с `--draft dflash2`.
+* **Ручная загрузка не требуется:** `~/ai/Strata-data/dflash2/qwen3.8-flash-next-dflash2.q4_0.pack` (~500 МБ) Strata / Strata Manager скачивает автоматически при первом запуске с `--draft dflash2`.
 * Файлы `draft_vocab_cyrillic.bin`, остальные `draft_vocab_*.bin` и `expert-profile*.bin` уже находятся в репозитории Strata (`terminal/data/`).
 
 #### 4.4 (Опционально) Ручная сборка pack-каталога `iq3_xxs`
@@ -335,7 +340,7 @@ distrobox enter rocm6-ubuntu22 -- rocminfo | grep gfx906 # Обе видеока
 
 ---
 
-## Известные ограничения и Troubleshooting
+## Известные ограничения и устранение неполадок
 
 * **Нефиксированный хэш `DFlash2`:** Strata переупаковывает дообученный драфтер от релиза к релизу (подробнее в `terminal/data/dflash2-tuned/NOTICE.md`), поэтому фиксированный SHA-256 не указывается.
 * **Занятый порт `8080`:** Если Manager сообщает о занятом порте, проверьте зависшие процессы через `ss -ltnp | grep 8080` перед повторным запуском.
@@ -350,7 +355,7 @@ distrobox enter rocm6-ubuntu22 -- rocminfo | grep gfx906 # Обе видеока
 | Метрика | Измеренный диапазон | Примечание |
 | :--- | :--- | :--- |
 | **Скорость генерации (`Output`)** | **27.1 – 54.6 t/s** | В среднем ~35–44 t/s на контексте 48K–63K токенов |
-| **Обработка промпта (`Input`)** | **116 – 399 t/s** | Высокое попадание в KV-кэш (~98% на 61K токенов) |
+| **Обработка промпта (`Input`)** | **116 – 399 t/s** | Высокий уровень переиспользования KV-кэша (~98% на 61K токенов) |
 | **Попадание экспертов в VRAM** | **88.0% – 94.5%** | +47% – +56% эффективность подкачки по PCIe |
 | **Температура GPU** | **67 °C** | При длительной многошаговой агентской нагрузке |
 
